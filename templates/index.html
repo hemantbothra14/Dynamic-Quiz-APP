@@ -1,0 +1,53 @@
+{% extends 'base.html' %}{% block title %}Play smarter{% endblock %} {% block
+content %}
+<section class="hero panel">
+  <div class="hero-copy">
+    <span class="eyebrow"><i></i> YOUR NEXT KNOWLEDGE STREAK STARTS HERE</span>
+    <h1>Curiosity is<br /><span class="accent-text">your superpower.</span></h1>
+    <p>
+      Pick a topic. Set your challenge. Get fresh AI-made questions and see what
+      you know.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('register') }}"
+        >Create your free account <span>→</span></a
+      ><a class="text-link" href="{{ url_for('login') }}"
+        >Already a member? Log in</a
+      >
+    </div>
+    <div class="hero-points">
+      <span>✦ Questions made for you</span><span>✦ Your progress, saved</span>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="planet"><span>Q</span></div>
+    <div class="float-card float-score">
+      <b>+20 XP</b><small>Nice work!</small>
+    </div>
+    <div class="float-card float-streak">
+      <span>✦ ✦ ✦</span><small>Keep your streak</small>
+    </div>
+    <div class="spark spark-one">✳</div>
+    <div class="spark spark-two">✦</div>
+  </div>
+</section>
+<section class="feature-row">
+  <article class="feature-card">
+    <span class="feature-icon violet">✦</span>
+    <h3>Made for your curiosity</h3>
+    <p>Fresh questions on the subjects you care about.</p>
+  </article>
+  <article class="feature-card">
+    <span class="feature-icon mint">◷</span>
+    <h3>A little friendly pressure</h3>
+    <p>Timed rounds make every answer count.</p>
+  </article>
+  <article class="feature-card">
+    <span class="feature-icon amber">↗</span>
+    <h3>See your progress</h3>
+    <p>Track your scores and climb the leaderboard.</p>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}{% block title %}{{ 'Create account' if mode ==
+'register' else 'Log in' }}{% endblock %} {% block content %}
+<section class="auth-wrap">
+  <div class="auth-panel panel">
+    <span class="eyebrow"
+      >{{ 'GET STARTED' if mode == 'register' else 'WELCOME BACK' }}</span
+    >
+    <h1>
+      {{ 'Create your account' if mode == 'register' else 'Log in to QuizForge'
+      }}
+    </h1>
+    <p class="muted">
+      {{ 'Save your scores and keep your learning streak going.' if mode ==
+      'register' else 'Your next round is waiting.' }}
+    </p>
+    <form method="post" class="form-stack">
+      <label for="username">Username</label
+      ><input
+        id="username"
+        name="username"
+        autocomplete="username"
+        required
+        minlength="3"
+        maxlength="24"
+        pattern="[A-Za-z0-9_]+"
+        placeholder="e.g. curious_coder"
+      /><label for="password">Password</label
+      ><input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}"
+        required
+        minlength="8"
+        maxlength="128"
+        placeholder="At least 8 characters"
+      />{% if mode == 'register' %}<small class="form-hint"
+        >3–24 letters, numbers, or underscores for username.</small
+      >{% endif %}<button class="button primary full" type="submit">
+        {{ 'Create account' if mode == 'register' else 'Log in' }}
+        <span>→</span>
+      </button>
+    </form>
+    <p class="auth-switch">
+      {{ 'Already have an account?' if mode == 'register' else 'New to
+      QuizForge?' }}
+      <a href="{{ url_for('login' if mode == 'register' else 'register') }}"
+        >{{ 'Log in' if mode == 'register' else 'Create account' }}</a
+      >
+    </p>
+  </div>
+</section>
+{% endblock %}

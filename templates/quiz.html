@@ -1,0 +1,70 @@
+{% extends 'base.html' %}{% block title %}{{ quiz.topic }}{% endblock %}{% block
+content %}
+<section class="game-wrap">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Leave quiz</a>
+  <div
+    id="game"
+    class="panel game-panel"
+    data-quiz="{{ quiz|tojson|forceescape }}"
+  >
+    <div class="game-top">
+      <div>
+        <span class="eyebrow">{{ quiz.topic }}</span>
+        <div class="game-meta">
+          <span class="pill {{ quiz.difficulty }}"
+            >{{ quiz.difficulty|title }}</span
+          ><span id="question-progress"
+            >Question 1 of {{ quiz.questions|length }}</span
+          >
+        </div>
+      </div>
+      <div class="timer-box">
+        <span class="timer-caption">TIME LEFT</span
+        ><strong id="timer">{{ quiz.time_per_question }}</strong>
+      </div>
+    </div>
+    <div class="progress-track"><div id="question-progress-fill"></div></div>
+    <div id="question-area">
+      <h1 id="question-text"></h1>
+      <div id="options" class="answer-list"></div>
+      <div id="feedback" class="feedback hidden" role="status"></div>
+      <div class="game-controls">
+        <button id="previous-button" class="button quiet" disabled>
+          ← Previous</button
+        ><span id="selection-hint" class="muted">Choose one answer</span
+        ><button id="next-button" class="button primary" disabled>
+          Next →
+        </button>
+      </div>
+    </div>
+    <div id="game-loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <h2>Checking your answers…</h2>
+    </div>
+    <div id="game-error" class="error-message" role="alert"></div>
+    <section id="result-area" class="result-area hidden">
+      <div class="result-mark">✦</div>
+      <span class="eyebrow">ROUND COMPLETE</span>
+      <h1>Nicely done, {{ current_user.username }}.</h1>
+      <div class="result-score">
+        <strong id="result-score">0</strong><span>POINTS</span>
+      </div>
+      <p id="result-caption" class="muted"></p>
+      <div id="result-stats" class="result-stats"></div>
+      <div id="answer-review" class="answer-review"></div>
+      <div class="result-actions">
+        <a
+          id="retry-button"
+          class="button primary"
+          href="{{ url_for('create_page') }}"
+          >Play another round <span>→</span></a
+        ><a class="button secondary" href="{{ url_for('dashboard') }}"
+          >Back to dashboard</a
+        >
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

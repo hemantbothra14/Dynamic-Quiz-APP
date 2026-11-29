@@ -1,0 +1,67 @@
+{% extends 'base.html' %}{% block title %}Leaderboard{% endblock %}{% block
+content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">THE KNOWLEDGE CLUB</span>
+    <h1>Leaderboard <span class="accent-text">↗</span></h1>
+    <p class="muted">
+      Every round adds to your total. Keep learning and climb the ranks.
+    </p>
+  </div>
+  <a class="button primary" href="{{ url_for('create_page') }}"
+    >＋ Play a quiz</a
+  >
+</section>
+<section class="panel leaderboard-panel">
+  <div class="leaderboard-head">
+    <div>
+      <span class="eyebrow">ALL TIME</span>
+      <h2>Top players</h2>
+    </div>
+    <div class="your-rank">
+      <span>Your rank</span
+      ><strong>{% if my_rank %}#{{ my_rank }}{% else %}—{% endif %}</strong>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="leader-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player</th>
+          <th>Total points</th>
+          <th>Quizzes played</th>
+          <th>Best score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr class="{{ 'current-player' if row.id == current_user.id else '' }}">
+          <td>
+            <span class="rank-badge {{ 'top-rank' if loop.index <= 3 else '' }}"
+              >{{ '%02d'|format(loop.index) }}</span
+            >
+          </td>
+          <td class="player-cell">
+            <span class="avatar">{{ row.username[0]|upper }}</span
+            ><b
+              >{{ row.username }}{% if row.id == current_user.id
+              %}<small>YOU</small>{% endif %}</b
+            >
+          </td>
+          <td class="points-cell">{{ row.total_score }} XP</td>
+          <td>{{ row.quizzes }}</td>
+          <td>{{ row.best_score }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="empty-table">
+            No quiz attempts yet. Be the first to set a score!
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

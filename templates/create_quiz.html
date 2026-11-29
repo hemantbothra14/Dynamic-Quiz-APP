@@ -1,0 +1,63 @@
+{% extends 'base.html' %}{% block title %}New quiz{% endblock %}{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a>
+    <div class="page-heading compact">
+        <div><span class="eyebrow">MAKE IT YOURS</span>
+            <h1>Build your next quiz</h1>
+            <p class="muted">A fresh set of questions, made around what you want to learn.</p>
+        </div>
+    </div>
+<div class="panel builder-panel">
+    <form id="create-form" class="form-stack">
+        <label for="topic">What do you want to explore?</label>
+        <input 
+        id="topic" name="topic" 
+        maxlength="80" 
+        required 
+        placeholder="Try Python, space exploration, world history…" 
+        value="{{ retry.get('topic','') }}">
+        <div class="label-row">
+            <label>Choose your challenge</label>
+            <span>Points per right answer</span>
+        </div>
+        <div class="difficulty-cards">
+            <button 
+            type="button" 
+            class="difficulty-card {{ 'selected' if retry.get('difficulty','easy') == 'easy' else '' }}" 
+            data-value="easy">
+            <span class="level-dot easy-dot"></span>
+            <strong>Easy</strong><small>10 points · 30 sec</small>
+            </button>
+            <button type="button" 
+            class="difficulty-card {{ 'selected' if retry.get('difficulty') == 'medium' else '' }}" 
+            data-value="medium"><span class="level-dot medium-dot"></span><strong>Medium</strong><small>20 points · 20 sec</small>
+            </button>
+            <button type="button" 
+            class="difficulty-card {{ 'selected' if retry.get('difficulty') == 'hard' else '' }}" 
+            data-value="hard"><span class="level-dot hard-dot"></span><strong>Hard</strong><small>30 points · 15 sec</small>
+            </button>
+        </div>
+        <label for="count">Number of questions</label>
+        <select id="count" name="count">
+            {% for count,label in [(3,'Quick round'),(5,'Standard round'),(10,'Deep dive'),(15,'Full challenge')] %}
+            <option value="{{ count }}" {{ 'selected' if retry.get('count','5')|int == count else '' }}>
+                {{ count }} questions · {{ label }}
+            </option>{% endfor %}
+        </select>
+        <p id="create-error" class="error-message" role="alert"></p>
+        <button type="submit" id="create-button" class="button primary full">Generate my quiz <span>→</span></button>
+        <p class="privacy-note">✦ Your answers stay private until you finish.</p>
+    </form>
+    <div id="create-loading" class="loading-state hidden">
+        <div class="spinner">
+
+        </div>
+        <h2>Writing your questions…</h2>
+        <p class="muted">Gathering a few fresh angles on your topic.</p>
+    </div>
+</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/create.js') }}"></script>
+{% endblock %}
